@@ -11,7 +11,7 @@ Run `python -m http.server 8080 --bind 127.0.0.1 --directory public` from the re
 - `public/index.html` contains the page content and gallery captions.
 - `public/styles/site.css` and `public/scripts/site.js` control the layout, navigation, clock and motion preferences.
 - `public/styles/gallery.css` and `public/scripts/gallery.js` control the project collages and expansion animation.
-- `public/assets/` contains the Virela demo screens, SAEL mockups and SIVO logo.
+- `public/assets/` contains the project images, portrait, campus photos, certificates and downloadable CV.
 
 Use only images approved for public display. Replace the SAEL mockups and update their captions together.
 

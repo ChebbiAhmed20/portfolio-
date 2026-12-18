@@ -7,5 +7,7 @@
 .env*
 *.zip
 *.pdf
+!/public/assets/Ahmed_Chebbi_CV_EN.pdf
+!/public/assets/certif/*.pdf
 .DS_Store
 Thumbs.db

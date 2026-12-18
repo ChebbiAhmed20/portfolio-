@@ -27,57 +27,48 @@
     </header>
     <main>
       <section class="bio">
-        <figure class="emblem" aria-hidden="true">
-          <svg viewBox="0 0 480 480">
-            <circle cx="240" cy="240" r="222" fill="#ff5026" />
+        <figure class="portrait">
+          <svg viewBox="0 0 516 530" role="img" aria-label="Ahmed Chebbi">
             <defs>
-              <g id="traces" fill="none" stroke="#161410" stroke-width="6">
+              <clipPath id="portrait">
                 <path
-                  d="M180 155V99L156 75M220 155V60M260 155V85M300 155V116L340 76"
+                  d="M51 530 Q55 438 68 386 Q73 340 103 317 Q147 295 183 264 L189 263 Q194 246 202 235 L198 218 191 203 Q180 205 171 185 Q160 160 176 169 L170 153 163 117 Q160 96 174 78 Q184 64 211 54 Q234 43 250 48 Q260 51 265 80 Q282 88 290 114 L296 137 Q299 131 300 145 Q310 187 295 220 L295 244 Q309 253 316 267 Q345 277 384 297 Q400 303 408 341 L425 404 Q448 466 444 502 L451 530 H148 L140 500 131 530Z"
                 />
-                <circle cx="156" cy="75" r="7" />
-                <circle cx="220" cy="60" r="7" />
-                <circle cx="260" cy="85" r="7" />
-                <circle cx="340" cy="76" r="7" />
-              </g>
+              </clipPath>
+              <clipPath id="round">
+                <path d="M25 0H491V297A233 233 0 0 1 25 297Z" />
+              </clipPath>
             </defs>
-            <g transform="rotate(-12 240 240)">
-              <use href="#traces" />
-              <use href="#traces" transform="rotate(90 240 240)" />
-              <use href="#traces" transform="rotate(180 240 240)" />
-              <use href="#traces" transform="rotate(270 240 240)" />
-              <rect
-                x="142"
-                y="142"
-                width="196"
-                height="196"
-                rx="28"
-                fill="#141310"
+            <circle cx="258" cy="297" r="233" fill="#ff5026" />
+            <g clip-path="url(#round)">
+              <image
+                href="assets/me/180027.png"
+                width="516"
+                height="595"
+                clip-path="url(#portrait)"
               />
-              <rect
-                x="154"
-                y="154"
-                width="172"
-                height="172"
-                rx="20"
-                fill="none"
-                stroke="#666"
-              />
-              <text
-                x="240"
-                y="268"
-                text-anchor="middle"
-                fill="white"
-                font-family="Arial"
-                font-size="84"
-                font-weight="bold"
-              >
-                AC
-              </text>
-              <circle cx="180" cy="181" r="7" fill="#ff5026" />
             </g>
           </svg>
-          <span class="code">&lt;/&gt;</span>
+          <span aria-hidden="true" class="code">&lt;/&gt;</span
+          ><svg class="chipmark" aria-hidden="true" viewBox="0 0 100 100">
+            <path
+              stroke="currentColor"
+              stroke-width="6"
+              d="M30 0V100M50 0V100M70 0V100M0 30H100M0 50H100M0 70H100"
+            />
+            <rect x="13" y="13" width="74" height="74" rx="12" fill="#141310" />
+            <rect
+              x="25"
+              y="25"
+              width="50"
+              height="50"
+              rx="5"
+              fill="none"
+              stroke="white"
+              stroke-width="3"
+            />
+            <circle cx="38" cy="38" r="5" fill="#ff5026" />
+          </svg>
         </figure>
 
         <div>
@@ -92,7 +83,9 @@
           </p>
           <div class="actions">
             <a class="pill" href="#work">View projects <i>↓</i></a
-            ><a class="under" href="#life">Campus life ↓</a>
+            ><a class="under" href="assets/Ahmed_Chebbi_CV_EN.pdf" download
+              >Download CV ↗</a
+            >
           </div>
         </div>
       </section>
@@ -256,9 +249,32 @@
         <div class="label">03 / Leadership & activities</div>
         <h2>Campus life<span>.</span></h2>
 
-        <div class="club" id="isc">
+        <div class="showcase photos-set" id="isc">
+          <button
+            class="burst"
+            aria-expanded="false"
+            aria-label="Expand ISC gallery"
+          >
+            <span class="screens"
+              ><span class="shot"
+                ><img src="assets/ISC/181106.png" alt="At the ISC stand" /><span
+                  >At the ISC stand</span
+                ></span
+              ><span class="shot"
+                ><img src="assets/ISC/181006.png" alt="Club display" /><span
+                  >Club display</span
+                ></span
+              ><span class="shot"
+                ><img
+                  src="assets/ISC/181329.png"
+                  alt="Intelligent Systems Club logo"
+                /><span>Intelligent Systems Club logo</span></span
+              ></span
+            ><span class="hint">Explore 3 photos ↗</span>
+          </button>
           <div class="summary">
             <div>
+              <h3>ISC</h3>
               <strong>Intelligent Systems Club · Founder & President</strong
               ><small>Oct 2026 – Present</small>
             </div>
@@ -278,9 +294,33 @@
             </div>
           </div>
         </div>
-        <div class="club" id="cpc">
+        <div class="showcase photos-set" id="cpc">
+          <button
+            class="burst"
+            aria-expanded="false"
+            aria-label="Expand CPC gallery"
+          >
+            <span class="screens"
+              ><span class="shot"
+                ><img src="assets/cpc/180155.png" alt="CPC team" /><span
+                  >CPC team</span
+                ></span
+              ><span class="shot"
+                ><img
+                  src="assets/cpc/180254.png"
+                  alt="Programming session"
+                /><span>Programming session</span></span
+              ><span class="shot"
+                ><img
+                  src="assets/cpc/180400.png"
+                  alt="Certificate of appreciation"
+                /><span>Certificate of appreciation</span></span
+              ></span
+            ><span class="hint">Explore 3 photos ↗</span>
+          </button>
           <div class="summary">
             <div>
+              <h3>CPC</h3>
               <strong>Competitive Programming Club · HR Manager</strong
               ><small>2025</small>
             </div>
@@ -298,22 +338,52 @@
         <div class="label">04 / Achievements</div>
         <h2>Certifications<span>.</span></h2>
         <article>
-          <strong>Data Scientist Associate</strong><span>DataCamp</span
-          ><small>Dec 2026</small>
-          <p>
-            Python, Pandas, NumPy, scikit-learn, machine learning and
-            statistical analysis
-          </p>
+          <img
+            src="assets/certif/DSA0011461667781.pdf.png"
+            alt="Certificate for Data Scientist Associate"
+          />
+          <div>
+            <strong>Data Scientist Associate</strong
+            ><a
+              class="under"
+              target="_blank"
+              href="assets/certif/DSA0011461667781.pdf"
+              >DataCamp ↗</a
+            ><small>Dec 2026</small>
+            <p>
+              Python, Pandas, NumPy, scikit-learn, machine learning and
+              statistical analysis
+            </p>
+          </div>
         </article>
         <article>
-          <strong>CCNA: Introduction to Networks</strong><span>Cisco</span
-          ><small>Dec 2026</small>
-          <p>TCP/IP and the OSI model</p>
+          <img
+            src="assets/certif/CCNAITNUpdated20261218-20-rk42pp.pdf.png"
+            alt="Certificate for CCNA: Introduction to Networks"
+          />
+          <div>
+            <strong>CCNA: Introduction to Networks</strong
+            ><a
+              class="under"
+              target="_blank"
+              href="assets/certif/CCNAITNUpdated20261218-20-rk42pp.pdf"
+              >Cisco ↗</a
+            ><small>Dec 2026</small>
+            <p>TCP/IP and the OSI model</p>
+          </div>
         </article>
         <article>
-          <strong>Fundamentals of Deep Learning</strong><span>NVIDIA DLI</span
-          ><small>2026</small>
-          <p>Deep learning and neural networks</p>
+          <img
+            src="assets/certif/181612.png"
+            alt="Certificate for Fundamentals of Deep Learning"
+          />
+          <div>
+            <strong>Fundamentals of Deep Learning</strong
+            ><a class="under" target="_blank" href="assets/certif/181612.png"
+              >NVIDIA DLI ↗</a
+            ><small>2026</small>
+            <p>Deep learning and neural networks</p>
+          </div>
         </article>
       </section>
       <footer id="contact">

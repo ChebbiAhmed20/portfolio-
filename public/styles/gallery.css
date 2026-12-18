@@ -165,3 +165,25 @@ html:has(.showcase.moving) {
 .mockups-set:not(.open) .shot:nth-child(2) img {
   object-position: 10% center;
 }
+.photos-set:not(.open) .screens {
+  grid-template-columns: 56% 1fr;
+  grid-template-rows: 1fr 1fr;
+  aspect-ratio: 1.65;
+}
+.photos-set .shot {
+  min-height: 0;
+}
+.photos-set .shot:nth-child(2) {
+  grid-area: auto;
+}
+.photos-set:not(.open) .shot:first-child {
+  grid-row: 1/3;
+}
+.photos-set:not(.open) .shot:last-child img {
+  object-fit: contain;
+  background: white;
+}
+.photos-set .links {
+  margin-bottom: 0;
+  flex-wrap: wrap;
+}

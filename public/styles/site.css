@@ -340,14 +340,14 @@ h3 {
   padding-block: 2vw;
   gap: 5%;
 }
-.emblem {
+.portrait {
   margin: 0;
   position: relative;
   width: 100%;
   max-width: 535px;
   justify-self: center;
 }
-.bio .emblem svg {
+.bio .portrait svg {
   display: block;
   width: 100%;
   border: none;
@@ -439,11 +439,11 @@ h3 {
   .paused :is(.track, .code, .label b) {
     animation-play-state: paused !important;
   }
-  .paused :is(.arrive, .bio > div > *, .emblem) {
+  .paused :is(.arrive, .bio > div > *, .portrait) {
     animation: none;
   }
   .bio > div > *,
-  .emblem,
+  .portrait,
   .arrive {
     animation: enter 0.72s cubic-bezier(0.22, 0.7, 0.25, 1) backwards;
   }
@@ -459,7 +459,7 @@ h3 {
   }
 }
 @media (max-width: 800px) {
-  .emblem {
+  .portrait {
     width: min(74%, 320px);
   }
   .bio {
@@ -478,30 +478,56 @@ h3 {
     flex-wrap: wrap;
   }
 }
-.club {
-  border-top: 1px solid #8887;
-  padding: 32px 0;
+
+.portrait image {
+  filter: grayscale(1) contrast(1.08) brightness(1.07);
 }
-.club .summary {
-  display: grid;
-  grid-template-columns: 40% 1fr;
-  gap: 5%;
+.bio .portrait .chipmark {
+  position: absolute;
+  right: 3%;
+  top: 10%;
+  width: 18%;
+  rotate: 14deg;
 }
-.club p {
-  margin: 0;
-}
-.links {
-  margin: 20px 0 0;
-  flex-wrap: wrap;
+@media (prefers-reduced-motion: no-preference) {
+  .chipmark {
+    animation: drift 3.4s ease-in-out infinite alternate-reverse;
+  }
+  .paused .chipmark {
+    animation-play-state: paused;
+  }
 }
 #credentials {
   background: #faf9f5;
 }
+#credentials article {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5vw;
+  align-items: center;
+  padding: 3vw 0;
+}
+#credentials img {
+  width: 100%;
+  display: block;
+  box-shadow: 0 10px 30px #25180413;
+  border-radius: 6px;
+}
+#credentials strong {
+  margin-bottom: 22px;
+}
+#credentials small {
+  display: block;
+  text-align: left;
+  margin-top: 14px;
+  color: #55524e;
+}
 @media (max-width: 800px) {
-  .club .summary {
-    display: block;
-  }
-  .club p {
-    margin-top: 16px;
+  #credentials article {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+    padding: 32px 0;
   }
 }

@@ -1,0 +1,11 @@
+# Only the deployable site and project metadata belong in this repository.
+/*
+!/.gitignore
+!/README.md
+!/vercel.json
+!/public/
+.env*
+*.zip
+*.pdf
+.DS_Store
+Thumbs.db

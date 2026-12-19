@@ -10,10 +10,18 @@
     />
     <link rel="stylesheet" href="styles/site.css" />
     <link rel="stylesheet" href="styles/gallery.css" />
+    <link rel="stylesheet" href="styles/version.css" />
   </head>
   <body id="top">
     <header>
-      <a class="logo" href="#top">AC<sup>✳</sup></a>
+      <a class="logo" href="#top">Ahmed<span>.</span></a>
+      <a class="version" href="classic.html" aria-label="Switch to Classic design">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="5" width="20" height="14" rx="7"/>
+          <circle cx="15" cy="12" r="4" fill="currentColor" stroke="none"/>
+        </svg>
+        Classic
+      </a>
       <nav>
         <a href="#work">Projects</a><a href="#internship">Internship</a
         ><a href="#life">Campus life</a
@@ -33,64 +41,39 @@
     </header>
     <main>
       <section class="bio">
+        <svg class="headline" viewBox="0 0 1200 320" aria-hidden="true">
+          <defs>
+            <linearGradient id="fade" x2="0" y2="1">
+              <stop stop-color="#ff392d"/>
+              <stop offset=".48" stop-color="#b31c21"/>
+              <stop offset="1" stop-color="#0a0b10"/>
+            </linearGradient>
+          </defs>
+          <text x="0" y="310" fill="url(#fade)" textLength="1200" lengthAdjust="spacingAndGlyphs">PORTFOLIO</text>
+        </svg>
         <figure class="portrait">
-          <svg viewBox="0 0 516 530" role="img" aria-label="Ahmed Chebbi">
-            <defs>
-              <clipPath id="portrait">
-                <path
-                  d="M51 530 Q55 438 68 386 Q73 340 103 317 Q147 295 183 264 L189 263 Q194 246 202 235 L198 218 191 203 Q180 205 171 185 Q160 160 176 169 L170 153 163 117 Q160 96 174 78 Q184 64 211 54 Q234 43 250 48 Q260 51 265 80 Q282 88 290 114 L296 137 Q299 131 300 145 Q310 187 295 220 L295 244 Q309 253 316 267 Q345 277 384 297 Q400 303 408 341 L425 404 Q448 466 444 502 L451 530 H148 L140 500 131 530Z"
-                />
-              </clipPath>
-              <clipPath id="round">
-                <path d="M25 0H491V297A233 233 0 0 1 25 297Z" />
-              </clipPath>
-            </defs>
-            <circle cx="258" cy="297" r="233" fill="#ff5026" />
-            <g clip-path="url(#round)">
-              <image
-                href="assets/me/180027.png"
-                width="516"
-                height="595"
-                clip-path="url(#portrait)"
-              />
-            </g>
-          </svg>
-          <span aria-hidden="true" class="code">&lt;/&gt;</span
-          ><svg class="chipmark" aria-hidden="true" viewBox="0 0 100 100">
-            <path
-              stroke="currentColor"
-              stroke-width="6"
-              d="M30 0V100M50 0V100M70 0V100M0 30H100M0 50H100M0 70H100"
-            />
-            <rect x="13" y="13" width="74" height="74" rx="12" fill="#141310" />
-            <rect
-              x="25"
-              y="25"
-              width="50"
-              height="50"
-              rx="5"
-              fill="none"
-              stroke="white"
-              stroke-width="3"
-            />
-            <circle cx="38" cy="38" r="5" fill="#ff5026" />
-          </svg>
+          <img src="assets/me/engineer.png" width="1448" height="1086"
+            alt="Illustration of Ahmed Chebbi at his desk with a laptop, development boards and a robot car"
+            fetchpriority="high" />
         </figure>
-
-        <div>
-          <div class="label"><b>✳</b> Sfax, Tunisia</div>
-          <h1>Ahmed <br />Chebbi<span>.</span></h1>
+        <span class="pointer firmware" aria-hidden="true">Embedded systems</span>
+        <span class="pointer software" aria-hidden="true">Software</span>
+        <aside aria-label="Portfolio highlights">
+          <a href="#work"><em>02</em>Projects</a>
+          <a href="#life"><em>02</em>University clubs</a>
+          <a href="#credentials"><em>04</em>Certificates</a>
+        </aside>
+        <div class="intro">
+          <span class="hello">Hello, I’m</span>
+          <h1>Ahmed Chebbi<span>.</span></h1>
           <strong>Software Engineering Student · ISIMS</strong>
-          <p>
-            I’m interested in software engineering and embedded systems. I enjoy
-            learning how hardware and software work together through hands-on
-            projects. Outside class, I lead the Intelligent Systems Club and
-            help organize workshops for fellow students.
-          </p>
+          <p>I’m interested in how software and hardware work together.
+            At ISIMS, I lead the Intelligent Systems Club and help organize
+            hands-on workshops for fellow students.</p>
           <div class="actions">
-            <a class="pill" href="#work">View projects <i>↓</i></a
+            <a class="pill" href="#work">View projects</a
             ><a class="under" href="assets/Ahmed_Chebbi_CV_EN.pdf" download
-              >Download CV ↗</a
+              >Download CV</a
             >
           </div>
         </div>
@@ -436,6 +419,7 @@
     </main>
 
     <script src="scripts/site.js"></script>
+    <script src="scripts/portrait.js"></script>
     <script src="scripts/gallery.js"></script>
   </body>
 </html>

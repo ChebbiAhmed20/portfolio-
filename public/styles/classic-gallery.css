@@ -1,0 +1,206 @@
+.showcase {
+  display: grid;
+  grid-template-columns: 52% 1fr;
+  gap: 4vw;
+  align-items: center;
+  padding: 3vw 0;
+  border-bottom: 1px solid #ccc9c1;
+  overflow-anchor: none;
+}
+.showcase h3 {
+  font-size: clamp(40px, 5vw, 84px);
+  margin: 0 0 18px;
+}
+.burst {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  cursor: zoom-in;
+  position: relative;
+}
+.screens {
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.73fr;
+  gap: 2px;
+  border: 5px solid #182843;
+  background: #182843;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 14px 34px #14274322;
+}
+.shot {
+  display: block;
+  min-width: 0;
+}
+.shot:nth-child(2) {
+  grid-column: 3;
+  grid-row: 1/3;
+}
+.shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.shot span {
+  display: none;
+}
+.hint {
+  display: block;
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 10px 18px;
+  border-radius: 30px;
+  background: #141310;
+  color: white;
+  font-size: 14px;
+}
+.summary p {
+  font-size: clamp(17px, 1.45vw, 24px);
+  line-height: 1.5;
+}
+.summary small {
+  color: #55524e;
+}
+.showcase.open {
+  grid-template-columns: 100%;
+  gap: 28px;
+}
+.open .burst {
+  cursor: zoom-out;
+}
+.open .screens {
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  gap: 24px;
+  background: none;
+  box-shadow: none;
+  border: none;
+  overflow: visible;
+}
+.open .shot:nth-child(2) {
+  grid-column: 2;
+  grid-row: 1/3;
+}
+.open img {
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px #14274320;
+}
+.open .shot span {
+  display: block;
+  margin-top: 12px;
+  font-weight: bold;
+  color: #162952;
+}
+.open .hint {
+  position: static;
+  transform: none;
+  width: fit-content;
+  margin: 24px auto 0;
+}
+.open .summary {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  gap: 5%;
+}
+.open .summary p {
+  margin-top: 0;
+}
+.showcase.moving .screens {
+  overflow: visible;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.showcase.moving .burst {
+  z-index: 1;
+  pointer-events: none;
+}
+#work {
+  overflow: clip;
+}
+@media (max-width: 760px) {
+  .showcase {
+    grid-template-columns: 100%;
+    gap: 22px;
+    padding: 24px 0;
+  }
+  .open .screens {
+    grid-template-columns: 1fr;
+  }
+  .open .shot:nth-child(2) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .open .summary {
+    display: block;
+  }
+  .open .summary p {
+    margin-top: 16px;
+  }
+  .hint {
+    font-size: 12px;
+    padding: 7px 12px;
+    bottom: 6px;
+  }
+}
+#virela:not(.open) .shot:nth-child(2) img {
+  object-position: 85% center;
+}
+html:has(.showcase.moving) {
+  overflow-anchor: none;
+}
+
+.sael-set:not(.open) .screens {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+.sael-set:not(.open) .shot:nth-child(2) {
+  grid-column: 1;
+  grid-row: 1/3;
+}
+.sael-set:not(.open) .shot:nth-child(2) img {
+  object-position: 30% center;
+}
+.photos-set:not(.open) .screens {
+  grid-template-columns: 56% 1fr;
+  grid-template-rows: 1fr 1fr;
+  aspect-ratio: 1.65;
+}
+.photos-set .shot {
+  min-height: 0;
+}
+.photos-set .shot:nth-child(2) {
+  grid-area: auto;
+}
+.photos-set:not(.open) .shot:first-child {
+  grid-row: 1/3;
+}
+.photos-set:not(.open) .shot:last-child img {
+  object-fit: contain;
+  background: white;
+}
+.photos-set .links {
+  margin-bottom: 0;
+  flex-wrap: wrap;
+}
+
+.sael-set .links { margin: 20px 0 0; }
+
+/* Keep the workshop portrait tall and the team photo wide. */
+#isc:not(.open) .screens {
+  grid-template-columns: 1.45fr repeat(3, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+#isc:not(.open) .shot:nth-child(2) {
+  grid-column: span 2;
+}
+#isc:not(.open) .shot:nth-child(2) img {
+  object-position: center 80%;
+}
+#isc.open .shot img {
+  height: auto;
+}

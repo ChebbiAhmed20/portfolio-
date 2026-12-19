@@ -3,14 +3,14 @@
 }
 :root {
   --paper: #eeece6;
-  --ink: #141310;
-  --red: #ff4a1c;
+  --ink: #090a0e;
+  --red: #ff4035;
   scroll-behavior: smooth;
 }
 body {
   margin: 0;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
   font:
     16px Arial,
     sans-serif;
@@ -112,7 +112,7 @@ b {
 section,
 footer {
   padding: 7vw 5%;
-  border-top: 1px solid #ccc9c1;
+  border-top: 1px solid #34353b;
 }
 strong {
   display: block;
@@ -153,28 +153,12 @@ article small {
 }
 article p {
   grid-column: 2/4;
-  color: #53514d;
+  color: #ccc;
   line-height: 1.5;
   margin-bottom: 0;
 }
 
 /* Introduction and sections */
-.bio {
-  display: grid;
-  grid-template-columns: 44% 1fr;
-  align-items: center;
-  gap: 6%;
-  padding: 2vw 7% 0;
-  border: 0;
-}
-.bio > div {
-  padding: 2vw 0;
-}
-h1 {
-  font: bold 9.3vw/0.85 Arial;
-  letter-spacing: -0.064em;
-  margin: 2vw 0;
-}
 h1 span {
   color: var(--red);
 }
@@ -192,15 +176,16 @@ h1 span {
   font-size: clamp(20px, 1.8vw, 32px);
 }
 #work {
-  background: #faf9f5;
+  background: #101116;
 }
 #work h2 {
   font-size: 7vw;
 }
 #internship {
-  background: var(--ink);
-  color: var(--paper);
+  background: #f4f5f7;
+  color: #11131b;
 }
+#internship .label { color: #b02520; }
 .job,
 .links {
   display: flex;
@@ -256,25 +241,6 @@ h3 {
     flex-direction: column;
   }
 
-  .bio {
-    display: flex;
-    flex-direction: column;
-    padding: 10px 6% 40px;
-  }
-  .bio > div {
-    text-align: center;
-    padding-top: 24px;
-  }
-  h1 {
-    font-size: 13vw;
-    margin: 18px 0;
-  }
-  h1 br {
-    display: none;
-  }
-  .bio .actions {
-    justify-content: center;
-  }
   .job {
     display: block;
   }
@@ -326,40 +292,7 @@ h3 {
     transition: none !important;
   }
 }
-.bio {
-  padding-block: 2vw;
-  gap: 5%;
-}
-.portrait {
-  margin: 0;
-  position: relative;
-  width: 100%;
-  max-width: 535px;
-  justify-self: center;
-}
-.bio .portrait svg {
-  display: block;
-  width: 100%;
-  border: none;
-}
-.code {
-  position: absolute;
-  display: grid;
-  place-items: center;
-}
-.code {
-  left: 2%;
-  bottom: 15%;
-  background: var(--ink);
-  color: white;
-  font: bold clamp(20px, 3vw, 46px) monospace;
-  letter-spacing: -0.1em;
-  border-radius: 22%;
-  width: 21%;
-  aspect-ratio: 1;
-  rotate: -12deg;
-  box-shadow: 0 8px 24px #0002;
-}
+.portrait img { display: block; width: 100%; height: auto; }
 /* Skills and motion */
 .skills {
   position: relative;
@@ -416,9 +349,7 @@ h3 {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .code {
-    animation: drift 2.6s ease-in-out infinite alternate;
-  }
+
   .label b {
     display: inline-block;
     animation: turn 18s linear infinite;
@@ -426,14 +357,13 @@ h3 {
   .track {
     animation: move 30s linear infinite;
   }
-  .paused :is(.track, .code, .label b) {
+  .paused :is(.track, .label b) {
     animation-play-state: paused !important;
   }
   .paused :is(.arrive, .bio > div > *, .portrait) {
     animation: none;
   }
   .bio > div > *,
-  .portrait,
   .arrive {
     animation: enter 0.72s cubic-bezier(0.22, 0.7, 0.25, 1) backwards;
   }
@@ -469,26 +399,9 @@ h3 {
   }
 }
 
-.portrait image {
-  filter: grayscale(1) contrast(1.08) brightness(1.07);
-}
-.bio .portrait .chipmark {
-  position: absolute;
-  right: 3%;
-  top: 10%;
-  width: 18%;
-  rotate: 14deg;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .chipmark {
-    animation: drift 3.4s ease-in-out infinite alternate-reverse;
-  }
-  .paused .chipmark {
-    animation-play-state: paused;
-  }
-}
+
 #credentials {
-  background: #faf9f5;
+  background: #101116;
 }
 #credentials article {
   display: grid;
@@ -510,7 +423,7 @@ h3 {
   display: block;
   text-align: left;
   margin-top: 14px;
-  color: #55524e;
+  color: #c3c4ca;
 }
 @media (max-width: 800px) {
   #credentials article {
@@ -538,7 +451,10 @@ h3 {
   height: auto;
   margin: 0;
   display: block;
+  background: white;
+  box-shadow: 0 8px 28px #14213918;
 }
+.sivo-media img:last-child { border: 5px solid white; }
 .job p {
   max-width: 76ch;
 }
@@ -549,6 +465,7 @@ h3 {
   }
   .sivo-media img:first-child {
     width: min(55%, 240px);
+    justify-self: center;
   }
 }
 
@@ -566,7 +483,7 @@ h3 {
   align-items: center;
 }
 .contact-main .label {
-  color: #ff805c;
+  color: #ff5044;
 }
 #contact-name {
   font-size: clamp(42px, 6.5vw, 128px);
@@ -591,7 +508,7 @@ h3 {
   transition: background .2s;
 }
 .contact-email:hover {
-  background: #ff805c;
+  background: #ff5044;
   color: var(--ink);
 }
 .contact-links a, .contact-base {
@@ -609,7 +526,7 @@ h3 {
 .contact-base .contact-icon { width: 17px; height: 17px; }
 .contact-icon {
   display: inline-block;
-  color: #ff805c;
+  color: #ff5044;
   transition: transform .2s;
 }
 #contact a:hover .contact-icon {
@@ -630,3 +547,125 @@ h3 {
 }
 
 header .pill:hover i { transform: translateY(-2px); }
+@font-face {
+  font-family: Anton;
+  src: url("../assets/Anton-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+header {
+  padding: 20px 5%;
+  margin: 0;
+  font-size: 14px;
+}
+.logo, h1, h2, h3, aside em, .track {
+  font-family: Anton, Impact, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.logo span, .label, aside em, .bio strong { color: var(--red); }
+header .pill {
+  background: transparent;
+  color: white;
+  padding: 0;
+  gap: 6px;
+}
+header i { background: transparent; color: var(--red); }
+.bio {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 20vw 5% 5vw;
+  min-height: 53vw;
+}
+.headline {
+  position: absolute;
+  inset: 1vw 2% auto;
+  width: 96%;
+  font: 346px Anton, Impact, sans-serif;
+  z-index: -2;
+}
+.bio .portrait {
+  position: absolute;
+  left: 35%;
+  margin: 0;
+  bottom: 0;
+  width: 55%;
+  max-width: none;
+  z-index: -1;
+  mask-image: linear-gradient(90deg, transparent, black 13% 94%, transparent);
+}
+.portrait canvas {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+}
+.portrait img, .portrait canvas {
+  filter: drop-shadow(5px 0 3px #fe382f99);
+}
+.bio .intro { width: 33%; padding: 0; }
+.hello { font: italic 2.6vw Georgia, serif; }
+h1 { font-size: 5.85vw; margin: .8vw 0 1.4vw; line-height: 1; white-space: nowrap; }
+.bio strong { font-size: 1.45vw; text-transform: uppercase; }
+.bio p { font-size: clamp(14px,1.25vw,22px); color: #d1d1d4; line-height: 1.6; }
+.bio .pill {
+  background: #e32c22;
+  padding: 15px 24px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+.bio .pill:hover { background: #bb211a; }
+aside {
+  position: absolute;
+  right: 3%;
+  bottom: 18vw;
+  display: grid;
+  gap: 2vw;
+  font-size: clamp(14px,1.15vw,22px);
+}
+aside em { display: block; font-style: normal; font-size: 3.5vw; }
+aside a:hover { text-decoration: underline; }
+.pointer {
+  position: absolute;
+  background: var(--tag);
+  color: #fff;
+  font: bold clamp(11px,.9vw,18px) Arial;
+  border-radius: 3px;
+  padding: .45em .75em;
+}
+.pointer::before {
+  content: "";
+  position: absolute;
+  left: -1.3em;
+  top: -1.5em;
+  width: 1.6em;
+  height: 1.8em;
+  background: var(--tag);
+  clip-path: polygon(0 0,100% 60%,50% 65%,23% 100%);
+}
+.firmware { --tag: #de2c26; left: 73%; top: 29%; }
+.software { --tag: #6451d8; left: 32%; top: 22%; }
+.skills { border-block: 1px solid #34353b; }
+.track { font-size: clamp(20px,2vw,44px); }
+@media (prefers-reduced-motion: no-preference) {
+  .pointer { animation: drift 3s ease-in-out infinite alternate; }
+  .software { animation-direction: alternate-reverse; }
+  .paused .pointer { animation-play-state: paused; }
+}
+@media (max-width: 800px) {
+  header { padding-block: 14px; }
+  .bio { padding: 0 5% 36px; }
+  .bio .actions { justify-content: center; }
+  .bio .portrait { position: relative; left: auto; width: 110%; margin: 3vw -5% 4vw; mask-image: linear-gradient(black 93%, transparent); }
+  .bio .intro { width: 100%; text-align: center; }
+  .hello { font-size: 6vw; }
+  h1 { font-size: 14vw; margin: 10px 0 16px; }
+  .bio strong { font-size: 3.7vw; }
+  .bio p { margin-inline: auto; }
+  aside { display: none; }
+  .software { top: 28vw; left: 8%; }
+  .firmware { top: 20vw; left: auto; right: 3%; }
+}

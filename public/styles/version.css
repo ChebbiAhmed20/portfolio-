@@ -1,0 +1,28 @@
+header .logo { margin-right: 0; }
+.logo span { color: var(--red); }
+.version {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-right: auto;
+  padding: 8px 12px;
+  border: 1px solid #ffffff52;
+  border-radius: 24px;
+  font: 600 13px Arial, sans-serif;
+  color: white;
+}
+.version svg { color: var(--red); }
+.version:hover, .version:focus-visible { border-color: var(--red); }
+@media (max-width: 1160px) {
+  header small { display: none; }
+}
+@media (max-width: 940px) {
+  header, nav { gap: 12px; font-size: 14px; }
+}
+@media (max-width: 800px) {
+  header { gap: 10px; }
+  .version { padding: 8px 9px; gap: 5px; }
+}
+@media (max-width: 400px) {
+  header .pill { font-size: 0; gap: 0; padding: 0; }
+}

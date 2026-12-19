@@ -90,7 +90,7 @@ header i {
   width: 30px;
   height: 30px;
 }
-.pill:hover i {
+main .pill:hover i {
   transform: rotate(-35deg);
 }
 #menu {
@@ -156,16 +156,6 @@ article p {
   color: #53514d;
   line-height: 1.5;
   margin-bottom: 0;
-}
-footer {
-  text-align: center;
-}
-footer .under {
-  font-size: clamp(18px, 3vw, 60px);
-  letter-spacing: -0.04em;
-}
-footer .actions {
-  margin-top: 60px;
 }
 
 /* Introduction and sections */
@@ -561,3 +551,82 @@ h3 {
     width: min(55%, 240px);
   }
 }
+
+/* Contact and professional profiles */
+#contact {
+  margin: 12px;
+  border: none;
+  border-radius: 20px;
+  padding: clamp(30px, 5vw, 88px) 5% 24px;
+}
+.contact-main {
+  display: grid;
+  grid-template-columns: 1fr 29%;
+  gap: 6vw;
+  align-items: center;
+}
+.contact-main .label {
+  color: #ff805c;
+}
+#contact-name {
+  font-size: clamp(42px, 6.5vw, 128px);
+  margin: 22px 0 12px;
+}
+.contact-main p {
+  color: #c9c6be;
+  font-size: clamp(16px, 1.55vw, 25px);
+  margin: 0 0 30px;
+}
+.contact-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 32px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 16px 22px;
+  font-weight: 600;
+  font-size: clamp(14px, 1.25vw, 21px);
+  letter-spacing: -.025em;
+  transition: background .2s;
+}
+.contact-email:hover {
+  background: #ff805c;
+  color: var(--ink);
+}
+.contact-links a, .contact-base {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.contact-links a {
+  border-bottom: 1px solid #ffffff38;
+  font-size: clamp(18px, 1.6vw, 26px);
+  letter-spacing: -.035em;
+  padding: 17px 0;
+}
+.contact-base a { display: inline-flex; align-items: center; gap: 8px; }
+.contact-base .contact-icon { width: 17px; height: 17px; }
+.contact-icon {
+  display: inline-block;
+  color: #ff805c;
+  transition: transform .2s;
+}
+#contact a:hover .contact-icon {
+  transform: translateY(-3px);
+}
+.contact-base {
+  border-top: 1px solid #ffffff38;
+  margin-top: clamp(34px, 5vw, 92px);
+  padding-top: 22px;
+  font-size: 14px;
+}
+.contact-base b { padding-left: 0; }
+@media (max-width: 740px) {
+  #contact { margin: 8px; }
+  .contact-main { grid-template-columns: 1fr; }
+  #contact-name { font-size: 11vw; }
+  .contact-email { padding: 14px 12px; gap: 7px; font-size: clamp(12px, 3.6vw, 16px); }
+}
+
+header .pill:hover i { transform: translateY(-2px); }

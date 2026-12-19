@@ -20,7 +20,13 @@
         ><a href="#credentials">Certifications</a>
       </nav>
       <small>● <time></time> Sfax, TN</small
-      ><a class="pill" href="#contact">Let’s talk <i>↗</i></a
+      ><a class="pill" href="#contact">Contact me
+        <i aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="3" />
+            <path d="m3 6 9 7 9-7" />
+          </svg>
+        </i></a
       ><button id="menu" aria-label="Toggle navigation" aria-expanded="false">
         ☰
       </button>
@@ -244,7 +250,20 @@
             aria-label="Expand ISC gallery"
           >
             <span class="screens"
-              ><span class="shot"
+              >
+              <span class="shot">
+                <img src="assets/ISC/esp32-workshop.jpg" width="1536" height="2048" loading="lazy" alt="Presenter explaining pulse-width modulation beside an ESP32 pinout" />
+                <span>ESP32 workshop</span>
+              </span>
+              <span class="shot">
+                <img src="assets/ISC/club-team.jpg" width="2048" height="1536" loading="lazy" alt="Club members gathered beneath the ISC letters in a classroom" />
+                <span>ISC team</span>
+              </span>
+              <span class="shot">
+                <img src="assets/ISC/campus-group.jpg" width="2048" height="1536" loading="lazy" alt="ISC members gathered in the campus courtyard" />
+                <span>Together on campus</span>
+              </span>
+              <span class="shot"
                 ><img src="assets/ISC/181106.png" alt="At the ISC stand" /><span
                   >At the ISC stand</span
                 ></span
@@ -258,7 +277,7 @@
                   alt="Intelligent Systems Club logo"
                 /><span>Intelligent Systems Club logo</span></span
               ></span
-            ><span class="hint">Explore 3 photos ↗</span>
+            ><span class="hint">Explore 6 photos ↗</span>
           </button>
           <div class="summary">
             <div>
@@ -387,17 +406,31 @@
           </div>
         </article>
       </section>
-      <footer id="contact">
-        <div class="label">05 / Contact</div>
-        <h2>Let’s talk<span>.</span></h2>
-        <a class="under" href="mailto:ahmedchebbi682@gmail.com"
-          >ahmedchebbi682@gmail.com ↗</a
-        >
-        <div class="actions">
-          <a href="https://github.com/ChebbiAhmed20">GitHub ↗</a
-          ><a href="https://www.linkedin.com/in/ahmed-chebbi-a08110348/"
-            >LinkedIn ↗</a
-          ><a href="#top">Back to top ↑</a>
+      <footer id="contact" aria-labelledby="contact-name">
+        <div class="contact-main">
+          <div>
+            <div class="label">05 / Contact</div>
+            <h2 id="contact-name">Ahmed Chebbi<span>.</span></h2>
+            <p>Software Engineering Student at ISIMS</p>
+            <a class="contact-email" href="mailto:ahmedchebbi682@gmail.com">
+              <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="2" y="4" width="20" height="16" rx="3" />
+                <path d="m3 6 9 7 9-7" />
+              </svg>
+              ahmedchebbi682@gmail.com
+            </a>
+          </div>
+          <div class="contact-links">
+            <a href="assets/Ahmed_Chebbi_CV_EN.pdf" download>
+              Download CV <svg class="contact-icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h6"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/ahmed-chebbi-a08110348/">LinkedIn <svg class="contact-icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="22" height="22" x="1" y="1" rx="3" fill="currentColor" stroke="none"/><g fill="var(--ink)" stroke="none"><circle cx="6.5" cy="6.5" r="1.8"/><path d="M5 10h3v9H5zM10 10h3v1.3c1.7-2.8 6.5-2.2 6.5 2.3V19h-3v-5c0-2.6-3.5-2.6-3.5.2V19h-3z"/></g></svg></a>
+            <a href="https://github.com/ChebbiAhmed20">GitHub <svg class="contact-icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.38-3.91-1.38-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.19 1.78 1.19 1.04 1.77 2.72 1.26 3.38.96.1-.75.41-1.26.74-1.55-2.57-.29-5.28-1.29-5.28-5.73 0-1.27.45-2.31 1.2-3.12-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.19 1.19a11 11 0 0 1 5.8 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.78.12 3.07.75.81 1.19 1.85 1.19 3.12 0 4.45-2.71 5.43-5.3 5.72.42.36.79 1.07.79 2.16v3.2c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg></a>
+          </div>
+        </div>
+        <div class="contact-base">
+          <small><b aria-hidden="true">✳</b> Sfax, Tunisia</small>
+          <a href="#top">Back to top <svg class="contact-icon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg></a>
         </div>
       </footer>
     </main>

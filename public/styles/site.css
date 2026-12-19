@@ -531,3 +531,33 @@ h3 {
     padding: 32px 0;
   }
 }
+
+/* SIVO logo and mobile app overview */
+#internship .job {
+  display: grid;
+  gap: clamp(24px, 3vw, 48px);
+}
+.sivo-media {
+  display: grid;
+  grid-template-columns: 1fr 2.5fr;
+  align-items: center;
+  gap: 3vw;
+}
+.sivo-media img {
+  width: 100%;
+  height: auto;
+  margin: 0;
+  display: block;
+}
+.job p {
+  max-width: 76ch;
+}
+@media (max-width: 800px) {
+  .sivo-media {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .sivo-media img:first-child {
+    width: min(55%, 240px);
+  }
+}

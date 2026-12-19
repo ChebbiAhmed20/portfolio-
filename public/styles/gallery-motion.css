@@ -1,0 +1,36 @@
+.showcase { position: relative; }
+.gallery-motion {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.gallery-motion img {
+  position: absolute;
+  max-width: none;
+  box-shadow: none;
+}
+.moving .shot img { visibility: hidden; }
+.burst .hint {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #101116db;
+  backdrop-filter: blur(12px);
+  border: 1px solid #ffffff40;
+  box-shadow: 0 4px 16px #0002;
+  font-weight: 500;
+}
+.hint::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background: linear-gradient(white,white) center / 100% 1.5px no-repeat,
+              linear-gradient(white,white) center / 1.5px 100% no-repeat;
+}
+.open .hint::before { transform: rotate(45deg); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  body:not(.paused) .hint::before { transition: rotate .3s; }
+  body:not(.paused) .burst:hover .hint::before { rotate: 90deg; }
+  .burst:hover .hint { border-color: #ffffff99; }
+}

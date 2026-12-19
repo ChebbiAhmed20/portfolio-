@@ -1,88 +1,90 @@
-document.querySelectorAll(".showcase").forEach(setupGallery);
-function setupGallery(project) {
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const ease = "cubic-bezier(.22, 1, .36, 1)";
+
+function measure(project, images) {
+  const root = project.getBoundingClientRect();
+  return {
+    height: root.height,
+    tiles: images.map((image) => {
+      const box = image.getBoundingClientRect();
+      const style = getComputedStyle(image);
+      return {
+        left: box.left - root.left + "px",
+        top: box.top - root.top + "px",
+        width: box.width + "px",
+        height: box.height + "px",
+        borderRadius: style.borderRadius,
+        objectPosition: style.objectPosition,
+        objectFit: style.objectFit,
+      };
+    }),
+  };
+}
+
+async function transition(project, images, from, to, opening) {
+  const duration = opening ? 500 : 370;
+  const animations = [];
+  const layer = document.createElement("div");
+  layer.className = "gallery-motion";
+  layer.setAttribute("aria-hidden", "true");
+  project.append(layer);
+  project.classList.add("moving");
+
+  // Separate frames let each photo change its crop without stretching pixels.
+  images.forEach((image, index) => {
+    const tile = image.cloneNode(false);
+    tile.loading = "eager";
+    layer.append(tile);
+    animations.push(tile.animate([from.tiles[index], to.tiles[index]], {
+      duration, easing: ease, fill: "both", delay: opening ? index * 22 : 0,
+    }));
+  });
+
+  // Move the following sections with the gallery, keeping the grid at its final size.
+  animations.push(project.animate([
+    { marginBottom: from.height - to.height + "px" },
+    { marginBottom: "0px" },
+  ], { duration, easing: ease }));
+
+  for (const el of project.querySelectorAll(".summary, .hint, .shot span")) {
+    animations.push(el.animate([
+      { opacity: 0, translate: "0 14px" },
+      { opacity: 1, translate: "0 0" },
+    ], { duration: 280, delay: opening ? 210 : 110, easing: ease, fill: "backwards" }));
+  }
+  const finish = () => animations.forEach((animation) => animation.finish());
+  window.addEventListener("resize", finish);
+  document.querySelector("#motion").addEventListener("click", finish);
+  try {
+    await Promise.allSettled(animations.map((animation) => animation.finished));
+  } finally {
+    window.removeEventListener("resize", finish);
+    document.querySelector("#motion").removeEventListener("click", finish);
+    layer.remove();
+    project.classList.remove("moving");
+  }
+}
+
+document.querySelectorAll(".showcase").forEach((project) => {
   const gallery = project.querySelector(".burst");
   const hint = gallery.querySelector(".hint");
   const initialHint = hint.textContent;
-  const initialLabel = gallery.getAttribute("aria-label");
-  const shots = Array.from(gallery.querySelectorAll("img"));
-
-  const summary = project.querySelector(".summary");
+  const label = gallery.getAttribute("aria-label");
+  const images = Array.from(gallery.querySelectorAll("img"));
 
   gallery.onclick = async () => {
     if (project.classList.contains("moving")) return;
-    const expand = !project.classList.contains("open");
-    const items = [...shots, ...summary.children];
-    const bounds = () => items.map((item) => item.getBoundingClientRect());
-    // Capture both layouts so the same elements can animate between them.
-    const start = bounds();
-    project.classList.toggle("open", expand);
-    gallery.setAttribute("aria-expanded", String(expand));
-    gallery.setAttribute(
-      "aria-label",
-      expand
-        ? "Collapse " + project.querySelector("h3").textContent + " gallery"
-        : initialLabel,
-    );
-    hint.textContent = expand ? "Back to collage ↙" : initialHint;
-    const reduced =
-      document.body.classList.contains("paused") ||
-      matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reduced) {
-      const end = bounds();
-      project.classList.add("moving");
-      const animations = items.map((el, i) => {
-        const a = start[i],
-          b = end[i],
-          x = a.left - b.left,
-          y = a.top - b.top;
-        const text = i >= shots.length;
-        const frames = [
-          {
-            transform:
-              "translate(" +
-              x +
-              "px," +
-              y +
-              "px) scale(" +
-              a.width / b.width +
-              "," +
-              a.height / b.height +
-              ")",
-          },
-        ];
-        if (!text && expand)
-          frames.push({
-            transform:
-              "translate(" +
-              -x * 0.035 +
-              "px," +
-              -y * 0.04 +
-              "px) rotate(" +
-              (i % 2 ? 2 : -2) +
-              "deg) scale(1.02)",
-            offset: 0.74,
-          });
-        frames.push({ transform: "none" });
-        return el.animate(
-          frames.map((frame) => ({ ...frame, transformOrigin: "top left" })),
-          {
-            duration: text ? 780 : 700,
-            delay: text ? 0 : 40 + i * 23,
-            easing: "cubic-bezier(.2,.72,.25,1)",
-            fill: "backwards",
-          },
-        );
-      });
-      for (const label of gallery.querySelectorAll(".hint,.shot span"))
-        label.animate([{ opacity: 0 }, { opacity: 1 }], {
-          delay: 450,
-          duration: 330,
-          fill: "backwards",
-        });
-      await Promise.allSettled(animations.map((anim) => anim.finished));
-      project.classList.remove("moving");
-    }
+    const opening = !project.classList.contains("open");
+    const animate = !reducedMotion.matches && !document.body.classList.contains("paused");
+    const start = animate && measure(project, images);
+    project.classList.toggle("open", opening);
+    gallery.setAttribute("aria-expanded", String(opening));
+    gallery.setAttribute("aria-label", opening
+      ? "Collapse " + project.querySelector("h3").textContent + " gallery"
+      : label);
+    hint.textContent = opening ? "Close gallery" : initialHint;
+    if (animate) await transition(project, images, start, measure(project, images), opening);
     if (gallery.getBoundingClientRect().top < 0)
-      project.scrollIntoView({ behavior: reduced ? "instant" : "smooth" });
+      project.scrollIntoView({ behavior: animate ? "smooth" : "instant" });
   };
-}
+});
